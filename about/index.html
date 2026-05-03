@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Miika ｜ 美容室向け公式サイト作成・管理サービス</title>
+<meta name="description" content="Miikaは、集客サイト・SNS・既存サイトに掲載されている公開情報をもとに、美容室の公式サイトを作成・管理する月額¥7,700のサービスです。">
+<meta name="theme-color" content="#f6f0e6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Miika｜すでにある情報から、お店の公式サイトを。">
+<meta property="og:description" content="月額¥7,700で、ホットペッパーに載せられない"想い"を置いておける場所を。">
+<meta property="og:site_name" content="Miika">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ jp-ui-contracts ============ */
+  html:lang(ja) { line-break: strict; word-break: normal; overflow-wrap: anywhere; font-kerning: auto; }
+  :lang(ja) h1, :lang(ja) h2, :lang(ja) h3 { word-break: auto-phrase; }
+  p, li, dd { line-break: strict; word-break: normal; overflow-wrap: anywhere; }
+
+  /* ============ tokens ============ */
+  :root {
+    --bg:        #f6f0e6;
+    --bg-soft:   #ede4d3;
+    --bg-card:   #fbf6ec;
+    --bg-deep:   #eae0cb;
+
+    --logo:      #54623b;
+    --ink:       #3a4a31;
+    --ink-soft:  #5a6a52;
+    --ink-muted: #8a9085;
+    --ink-deep:  #1f2a1c;
+
+    --gold:      #b8893d;
+    --gold-deep: #9a7d3f;
+    --gold-soft: #d4a85a;
+    --gold-pale: rgba(184,137,61,.08);
+
+    --line:      #e3d8c4;
+    --line-soft: rgba(58,74,49,.10);
+
+    --shadow-sm: 0 1px 2px rgba(58,74,49,.04), 0 2px 8px rgba(58,74,49,.04);
+    --shadow-md: 0 2px 4px rgba(58,74,49,.05), 0 8px 24px rgba(58,74,49,.06);
+    --shadow-lg: 0 4px 12px rgba(58,74,49,.06), 0 24px 60px rgba(58,74,49,.10);
+
+    --radius-sm: 6px;
+    --radius:    10px;
+    --radius-lg: 18px;
+    --radius-pill: 999px;
+
+    --display: "Cormorant Garamond", "Noto Serif JP", serif;
+    --mincho:  "Shippori Mincho", "Hiragino Mincho ProN", "YuMincho", serif;
+    --sans:    "Noto Sans JP", "Hiragino Sans", "YuGothic", system-ui, sans-serif;
+
+    --header-h: 72px;
+    --max-page: 480px;
+    --max-desk: 1180px;
+    --gutter:   24px;
+    --ease:     cubic-bezier(.22,.61,.36,1);
+  }
+
+  /* ============ reset ============ */
+  *,*::before,*::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: #ece5d3; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.85;
+    letter-spacing: .03em;
+    font-feature-settings: "palt" 1, "kern" 1;
+    -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(circle at 18% 0%, rgba(255,253,247,.85), transparent 28rem),
+      linear-gradient(180deg, #f4ecd9 0%, #ece2c9 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(58,74,49,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(58,74,49,.018) 1px, transparent 1px);
+    background-size: 44px 44px;
+    opacity: .45;
+    z-index: -1;
+  }
+  img,svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; transition: color .25s var(--ease); }
+  button { font-family: inherit; cursor: pointer; border: 0; background: transparent; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  ::selection { background: var(--gold); color: #fff; }
+
+  /* ============ page frame (mobile feels like a printed card) ============ */
+  .page {
+    width: 100%;
+    max-width: var(--max-page);
+    margin: 0 auto;
+    background: var(--bg);
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(58,74,49,.06),
+      0 24px 80px rgba(58,74,49,.16);
+    position: relative;
+  }
+
+  /* ============ HEADER ============ */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--gutter);
+    background: rgba(246,240,230,.92);
+    backdrop-filter: blur(14px) saturate(1.1);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--logo);
+    height: 100%;
+  }
+  .brand img { height: 44px; width: auto; }
+  .nav-desk { display: none; gap: 32px; align-items: center; }
+  .nav-desk a {
+    font-size: 13px;
+    color: var(--ink);
+    letter-spacing: .08em;
+    font-weight: 500;
+  }
+  .nav-desk a:hover { color: var(--gold); }
+  .nav-desk .nav-cta {
+    background: var(--gold);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+  }
+  .nav-desk .nav-cta:hover { background: var(--gold-deep); color: #fff; }
+
+  .menu-btn {
+    width: 44px; height: 44px;
+    display: grid;
+    place-items: center;
+    color: var(--logo);
+  }
+  .menu-lines,
+  .menu-lines::before,
+  .menu-lines::after {
+    content: "";
+    display: block;
+    width: 26px; height: 2px;
+    background: currentColor;
+    border-radius: 999px;
+  }
+  .menu-lines { position: relative; }
+  .menu-lines::before { position: absolute; top: -8px; }
+  .menu-lines::after  { position: absolute; top:  8px; }
+
+  /* mobile slide-in menu */
+  .drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(100%, 360px);
+    background: var(--bg);
+    z-index: 200;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform .35s var(--ease);
+    box-shadow: -16px 0 40px rgba(58,74,49,.12);
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-head {
+    display: flex; justify-content: space-between; align-items: center;
+    height: 48px; margin-bottom: 24px;
+  }
+  .drawer-close {
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    color: var(--ink);
+    font-size: 24px;
+  }
+  .drawer nav { display: flex; flex-direction: column; }
+  .drawer nav a {
+    font-family: var(--mincho);
+    font-size: 18px;
+    padding: 18px 4px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .drawer nav a::after { content: "→"; color: var(--gold); }
+  .drawer .mm-cta {
+    margin-top: 28px;
+    background: var(--gold);
+    color: #fff;
+    text-align: center;
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    letter-spacing: .08em;
+  }
+  .drawer .mm-foot {
+    margin-top: auto;
+    padding-top: 24px;
+    font-size: 11px;
+    text-align: center;
+    color: var(--ink-muted);
+    letter-spacing: .12em;
+  }
+  .scrim {
+    position: fixed; inset: 0;
+    background: rgba(31,42,28,.32);
+    backdrop-filter: blur(2px);
+    z-index: 199;
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s var(--ease);
+  }
+  .scrim.open { opacity: 1; pointer-events: auto; }
+
+  /* ============ section base ============ */
+  section { padding: 72px var(--gutter); position: relative; }
+  .section-head { margin-bottom: 36px; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--display);
+    font-size: 12px;
+    letter-spacing: .32em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .eyebrow::before {
+    content: ""; width: 28px; height: 1px;
+    background: var(--gold);
+  }
+  .eyebrow.center { justify-content: center; display: flex; }
+  .section-title {
+    font-family: var(--mincho);
+    font-weight: 500;
+    font-size: clamp(28px, 7vw, 38px);
+    line-height: 1.55;
+    letter-spacing: .07em;
+    color: var(--ink-deep);
+    margin: 0 0 16px;
+  }
+  .section-lead {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--ink-soft);
+    max-width: 540px;
+  }
+  .center-wrap { text-align: center; }
+  .center-wrap .section-lead { margin: 0 auto; }
+
+  .divider-sprout {
+    display: flex; align-items: center; justify-content: center;
+    gap: 16px; margin-top: 32px; color: var(--gold);
+  }
+  .divider-sprout::before,
+  .divider-sprout::after {
+    content: ""; width: 80px; height: 1px;
+    background: var(--gold); opacity: .5;
+  }
+
+  /* ============ HERO (LP1) ============ */
+  .hero {
+    padding-top: 56px;
+    padding-bottom: 56px;
+    min-height: calc(100svh - var(--header-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+      radial-gradient(circle at 88% 14%, rgba(255,253,247,.6), transparent 18rem),
+      radial-gradient(circle at 8% 88%, rgba(184,137,61,.06), transparent 16rem);
+    position: relative;
+  }
+  .hero h1 {
+    font-family: var(--mincho);
+    font-weight: 500;
+    font-size: clamp(30px, 8vw, 44px);
+    line-height: 1.55;
+    letter-spacing: .07em;
+    color: var(--ink-deep);
+    margin: 18px 0 24px;
+  }
+  .hero h1 .accent {
+    font-family: var(--display);
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .hero .lead {
+    font-size: 14.5px;
+    line-height: 2.1;
+    color: var(--ink-soft);
+    max-width: 26em;
+  }
+  .price-row {
+    margin: 32px 0 0;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 12px 20px 14px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .price-row .label {
+    font-family: var(--mincho);
+    font-size: 18px;
+    color: var(--ink);
+  }
+  .price-row .price {
+    font-family: var(--display);
+    font-size: 44px;
+    line-height: 1;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .price-row .tax { font-size: 12px; color: var(--ink-muted); }
+
+  .button-stack {
+    margin-top: 28px;
+    display: grid;
+    gap: 12px;
+    max-width: 320px;
+  }
+  .btn {
+    min-height: 56px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 14px 22px;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    border: 1px solid transparent;
+    transition: background .25s var(--ease), color .25s var(--ease), transform .2s var(--ease), box-shadow .25s var(--ease);
+  }
+  .btn .arr { transition: transform .25s var(--ease); }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:hover .arr { transform: translateX(4px); }
+  .btn-primary {
+    background: var(--gold);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-primary:hover { background: var(--gold-deep); box-shadow: var(--shadow-md); color: #fff; }
+  .btn-secondary {
+    background: rgba(255,255,255,.7);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-dark {
+    background: var(--ink-deep);
+    color: var(--bg);
+    border-color: var(--gold-deep);
+  }
+  .btn-dark:hover { background: var(--logo); color: var(--bg); }
+
+  /* hero key visual — real photograph */
+  .hero-figure {
+    margin-top: 36px;
+    display: flex; justify-content: center;
+  }
+  .kv {
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--bg-deep);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.5) inset,
+      0 18px 50px rgba(58,74,49,.18),
+      0 0 0 1px rgba(255,255,255,.6);
+  }
+  .kv img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* small KV thumb — for wide-cta and pricing-hero */
+  .kv-thumb {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--bg-deep);
+    box-shadow: 0 6px 18px rgba(58,74,49,.14);
+    flex-shrink: 0;
+  }
+  .kv-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .kv-thumb--lg { width: 120px; height: 120px; }
+
+  /* feature pills */
+  .feature-pills {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .feature-pill {
+    min-height: 124px;
+    display: grid; place-items: center; gap: 8px;
+    text-align: center;
+    padding: 14px 8px;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    background: rgba(255,255,255,.66);
+    box-shadow: var(--shadow-sm);
+    font-family: var(--mincho);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .icon {
+    width: 32px; height: 32px;
+    color: var(--logo);
+    stroke: currentColor;
+    stroke-width: 1.6;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .icon.gold { color: var(--gold); }
+
+  .scroll {
+    margin-top: 36px;
+    text-align: center;
+    color: var(--gold);
+    font-family: var(--display);
+    font-size: 12px;
+    letter-spacing: .4em;
+  }
+  .scroll::after {
+    content: ""; display: block;
+    width: 1px; height: 36px;
+    background: var(--gold);
+    margin: 12px auto 0;
+  }
+
+  /* ============ SERVICE (LP2) ============ */
+  .service { background: var(--bg-soft); }
+  .service-list { display: grid; gap: 14px; }
+  .service-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 22px;
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 18px;
+    align-items: start;
+    transition: transform .25s var(--ease), border-color .25s var(--ease);
+  }
+  .service-card:hover { transform: translateX(4px); border-color: var(--gold); }
+  .service-card .icon-circle {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--bg);
+    display: grid; place-items: center;
+    border: 1px solid var(--line);
+  }
+  .service-card .icon-circle .icon { width: 28px; height: 28px; }
+  .service-card h3 {
+    font-family: var(--mincho);
+    font-weight: 600;
+    font-size: 19px;
+    color: var(--ink-deep);
+    margin: 0 0 6px;
+    letter-spacing: .04em;
+  }
+  .service-card p {
+    font-size: 13px;
+    line-height: 1.95;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+  .chip {
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--gold);
+    color: var(--gold-deep);
+    background: rgba(255,255,255,.58);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .04em;
+  }
+
+  .center-copy {
+    text-align: center;
+    margin-top: 36px;
+    font-family: var(--mincho);
+    font-size: 22px;
+    line-height: 1.85;
+    letter-spacing: .08em;
+    color: var(--ink-deep);
+  }
+
+  /* ============ PROBLEM + SOLUTION (LP3) ============ */
+  .problem {
+    background: linear-gradient(180deg, #fdf9ee, var(--bg-card));
+  }
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .problem-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 14px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+  }
+  .problem-card .icon-circle {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--gold-pale);
+    display: grid; place-items: center;
+    margin: 0 auto 14px;
+    border: 1px solid rgba(184,137,61,.15);
+  }
+  .problem-card .icon-circle .icon { width: 26px; height: 26px; color: var(--logo); }
+  .problem-card h4 {
+    font-family: var(--mincho);
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink-deep);
+    margin: 0 0 10px;
+    letter-spacing: .04em;
+    line-height: 1.55;
+  }
+  .problem-card p {
+    font-size: 12px;
+    line-height: 1.85;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .solution {
+    margin-top: 40px;
+    text-align: center;
+  }
+  .solution-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .mini-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: rgba(255,255,255,.65);
+    padding: 18px 10px;
+    font-family: var(--mincho);
+    font-size: 12.5px;
+    line-height: 1.65;
+    box-shadow: var(--shadow-sm);
+    color: var(--ink-deep);
+  }
+  .mini-card .icon { margin: 0 auto 8px; width: 28px; height: 28px; }
+
+  .wide-cta {
+    margin-top: 28px;
+    border: 1px solid var(--gold);
+    border-radius: var(--radius);
+    background: linear-gradient(90deg, rgba(255,255,255,.7), rgba(246,240,230,.92));
+    display: grid;
+    grid-template-columns: 84px 1fr 48px;
+    gap: 12px;
+    align-items: center;
+    overflow: hidden;
+    padding: 16px 20px;
+    box-shadow: var(--shadow-md);
+    color: var(--ink-deep);
+  }
+  .wide-cta .kv-thumb { margin-left: 4px; }
+  .wide-cta p {
+    margin: 0;
+    font-family: var(--mincho);
+    font-size: 16px;
+    line-height: 1.7;
+    letter-spacing: .06em;
+  }
+  .circle-arrow {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #fff;
+    display: grid; place-items: center;
+    font-size: 22px;
+  }
+
+  /* ============ PRICING + FAQ (LP4) ============ */
+  .pricing { background: var(--bg-card); }
+  .pricing-hero {
+    display: grid;
+    grid-template-columns: 1fr 130px;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  .pricing-card {
+    position: relative;
+    border: 1px solid var(--gold);
+    border-radius: var(--radius-lg);
+    background: rgba(255,255,255,.78);
+    padding: 36px 22px 26px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+  }
+  .badge {
+    position: absolute;
+    top: -28px; left: -10px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-soft), var(--gold-deep));
+    color: #fff;
+    display: grid; place-items: center; text-align: center;
+    font-family: var(--mincho);
+    font-size: 12px;
+    line-height: 1.6;
+    letter-spacing: .04em;
+    box-shadow: 0 10px 20px rgba(184,137,61,.22);
+  }
+  .plan-name {
+    font-family: var(--mincho);
+    color: var(--logo);
+    font-size: 22px;
+    margin-bottom: 6px;
+    letter-spacing: .04em;
+  }
+  .plan-price {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .plan-price .yen { font-family: var(--mincho); font-size: 18px; color: var(--ink); }
+  .plan-price .number { font-family: var(--display); color: var(--gold); font-size: 64px; line-height: .95; font-weight: 500; }
+  .plan-price .tax { font-size: 12px; color: var(--ink-muted); }
+  .pricing-card > p {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 0 0 18px;
+  }
+  .include-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    margin-top: 18px;
+  }
+  .include-item {
+    font-family: var(--mincho);
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ink-deep);
+  }
+  .include-item .icon { margin: 0 auto 6px; width: 28px; height: 28px; }
+
+  /* FAQ */
+  .faq { margin-top: 40px; }
+  .faq h3 {
+    font-family: var(--mincho);
+    font-size: 24px;
+    font-weight: 500;
+    text-align: center;
+    margin: 0 0 18px;
+    letter-spacing: .06em;
+    color: var(--ink-deep);
+  }
+  details {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: rgba(255,255,255,.6);
+    padding: 0 18px;
+    margin-top: 10px;
+    transition: border-color .25s var(--ease);
+  }
+  details[open] { border-color: var(--gold); background: var(--bg-card); }
+  summary {
+    cursor: pointer;
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--mincho);
+    font-size: 15px;
+    color: var(--ink-deep);
+    letter-spacing: .04em;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    color: var(--gold);
+    font-size: 22px;
+    line-height: 1;
+    transition: transform .25s var(--ease);
+  }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p {
+    margin: 0 0 18px;
+    font-size: 13px;
+    line-height: 1.95;
+    color: var(--ink-soft);
+  }
+  .pricing-note {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-muted);
+    letter-spacing: .06em;
+  }
+  .pricing-note::before { content: "✦ "; color: var(--gold); }
+
+  /* ============ FIT (LP5) ============ */
+  .fit {
+    background:
+      radial-gradient(circle at 100% 0%, rgba(184,137,61,.07), transparent 16rem),
+      var(--bg);
+  }
+  .fit-box {
+    border: 1px solid var(--gold);
+    border-radius: var(--radius);
+    background: rgba(255,255,255,.72);
+    padding: 22px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .fit-box + .fit-box { margin-top: 18px; border-color: var(--logo); }
+  .fit-title {
+    display: flex; align-items: center;
+    gap: 12px;
+    margin: 0 0 14px;
+    font-family: var(--mincho);
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--gold-deep);
+    letter-spacing: .04em;
+  }
+  .fit-box.unfit .fit-title { color: var(--logo); }
+  .fit-list { display: grid; gap: 8px; }
+  .fit-list li {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 10px;
+    align-items: start;
+    padding: 12px;
+    border-radius: 8px;
+    background: rgba(255,255,255,.65);
+    border: 1px solid var(--line-soft);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink-deep);
+  }
+  .mark {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    display: grid; place-items: center;
+    font-size: 12px;
+    line-height: 1;
+    margin-top: 2px;
+    color: var(--gold-deep);
+  }
+  .fit-box.unfit .mark { color: var(--logo); }
+  .note-box {
+    margin-top: 26px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,.65);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
+    align-items: center;
+    font-family: var(--mincho);
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink-deep);
+    letter-spacing: .04em;
+  }
+  .note-box .ic { color: var(--logo); }
+  .note-box .ic .icon { width: 32px; height: 32px; }
+
+  /* ============ SAMPLE / DELIVERABLES (LP6) ============ */
+  .sample { background: var(--bg-soft); }
+  .preview-frame {
+    margin: 0 0 28px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: #fff;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .preview-bar {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 14px;
+    background: linear-gradient(180deg, #f8f3e8, #f0e8d6);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .preview-bar > span:not(.preview-bar-url) {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--bg-deep);
+  }
+  .preview-bar > span:nth-child(1) { background: #e7a89a; }
+  .preview-bar > span:nth-child(2) { background: #e7d59a; }
+  .preview-bar > span:nth-child(3) { background: #b9cfa1; }
+  .preview-bar-url {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    font-family: var(--display);
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: .04em;
+    background: rgba(255,255,255,.7);
+    padding: 1px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+  }
+  .preview-frame img {
+    width: 100%; height: auto; display: block;
+  }
+
+  .deliverables {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .deliverable-card {
+    background: rgba(255,255,255,.72);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 12px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+  }
+  .deliverable-card .icon { width: 30px; height: 30px; margin: 0 auto 10px; color: var(--gold); }
+  .deliverable-card h5 {
+    font-family: var(--mincho);
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--ink-deep);
+    margin: 0 0 6px;
+    letter-spacing: .04em;
+  }
+  .deliverable-card p {
+    font-size: 11px;
+    color: var(--ink-muted);
+    line-height: 1.65;
+    margin: 0;
+  }
+  .sample-cta {
+    margin-top: 28px;
+  }
+  .sample-cta .btn { width: 100%; }
+
+  /* ============ FLOW (LP7) ============ */
+  .flow {
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.45), rgba(246,240,230,.95)),
+      var(--bg-card);
+  }
+  .timeline { position: relative; display: grid; gap: 14px; }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 22px; top: 28px; bottom: 28px;
+    width: 1px;
+    background: var(--gold);
+    opacity: .55;
+  }
+  .flow-card {
+    display: grid;
+    grid-template-columns: 46px 1fr;
+    gap: 14px;
+    align-items: stretch;
+    position: relative;
+  }
+  .step-num {
+    position: relative;
+    z-index: 1;
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-soft), var(--gold-deep));
+    color: #fff;
+    display: grid; place-items: center;
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 500;
+    box-shadow: 0 8px 18px rgba(184,137,61,.22);
+  }
+  .flow-card .card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 14px;
+    align-items: center;
+    transition: transform .25s var(--ease), border-color .25s var(--ease);
+  }
+  .flow-card:hover .card { transform: translateX(4px); border-color: var(--gold); }
+  .flow-card .card .icon { width: 28px; height: 28px; color: var(--logo); }
+  .flow-card .card h4 {
+    font-family: var(--mincho);
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--ink-deep);
+    margin: 0 0 4px;
+    letter-spacing: .04em;
+  }
+  .flow-card .card p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.85;
+    color: var(--ink-soft);
+  }
+
+  /* ============ CONTACT (LP8) ============ */
+  .contact {
+    padding-bottom: 56px;
+    background:
+      radial-gradient(circle at 90% 10%, rgba(184,137,61,.07), transparent 16rem),
+      var(--bg);
+  }
+  .contact-ctas {
+    margin-top: 28px;
+    display: grid;
+    gap: 12px;
+    max-width: 360px;
+  }
+  .form-card {
+    margin-top: 32px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,.78);
+    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    box-shadow: var(--shadow-md);
+  }
+  .form-card h3 {
+    font-family: var(--mincho);
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--ink-deep);
+    margin: 0 0 6px;
+    letter-spacing: .04em;
+  }
+  .form-card .form-note {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin: 0 0 14px;
+  }
+  .field { margin-top: 14px; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--ink-deep);
+    letter-spacing: .04em;
+  }
+  label .req {
+    font-size: 10px;
+    color: var(--gold);
+    margin-left: 6px;
+  }
+  input, textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    padding: 13px 14px;
+    font: inherit;
+    font-size: 14.5px;
+    letter-spacing: .03em;
+    color: var(--ink-deep);
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  input::placeholder, textarea::placeholder { color: var(--ink-muted); }
+  input:focus, textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(184,137,61,.12);
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  .privacy {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 8px;
+    margin: 16px 0 0;
+    font-size: 11px;
+    color: var(--ink-muted);
+    line-height: 1.8;
+  }
+  .privacy a { color: var(--gold); border-bottom: 1px solid var(--gold); }
+  .form-submit { width: 100%; margin-top: 16px; }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    background:
+      radial-gradient(circle at 0% 0%, rgba(184,137,61,.18), transparent 18rem),
+      linear-gradient(135deg, #1c2719, #131b11);
+    color: #f4ecd9;
+    padding: 44px var(--gutter) 28px;
+  }
+  .footer .brand-row {
+    display: flex; align-items: flex-end; gap: 12px;
+  }
+  .footer .brand-row img {
+    height: 56px; width: auto;
+    filter: brightness(1.4) saturate(1.2);
+  }
+  .footer-tag {
+    margin-top: 6px;
+    font-family: var(--display);
+    font-size: 11px;
+    letter-spacing: .32em;
+    color: #c8a85a;
+  }
+  .footer-copy {
+    margin: 22px 0 26px;
+    font-family: var(--mincho);
+    font-size: 14px;
+    line-height: 2;
+    color: #f4ecd9;
+    letter-spacing: .06em;
+  }
+  .footer-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 24px;
+    padding: 22px 0;
+    border-top: 1px solid rgba(200,168,90,.28);
+    border-bottom: 1px solid rgba(200,168,90,.28);
+    color: rgba(244,236,217,.85);
+    font-size: 13px;
+  }
+  .footer-links a:hover { color: #c8a85a; }
+  .socials {
+    display: flex; gap: 24px;
+    color: #c8a85a;
+    margin-top: 22px;
+    align-items: center;
+  }
+  .socials a:hover { color: #f4ecd9; }
+  .domain {
+    margin-top: 18px;
+    color: #c8a85a;
+    font-family: var(--display);
+    font-size: 22px;
+    letter-spacing: .12em;
+    text-align: right;
+  }
+  .copyright {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 11px;
+    color: rgba(244,236,217,.55);
+    letter-spacing: .08em;
+  }
+
+  /* ============ DESKTOP UPLIFT ============ */
+  @media (min-width: 760px) {
+    :root { --max-page: 1040px; --gutter: 56px; }
+    .header { padding: 0 56px; }
+    .nav-desk { display: flex; }
+    .menu-btn { display: none; }
+    section { padding: 100px 56px; }
+
+    .hero {
+      padding-top: 80px;
+      padding-bottom: 80px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .hero-figure { margin-top: 0; justify-content: center; }
+    .kv { max-width: 440px; }
+    .feature-pills { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); margin-top: 56px; }
+
+    .problem-grid { grid-template-columns: repeat(4, 1fr); }
+    .service-list { grid-template-columns: repeat(3, 1fr); }
+    .service-card { grid-template-columns: 1fr; gap: 16px; padding: 28px 22px; text-align: left; }
+    .deliverables { grid-template-columns: repeat(3, 1fr); }
+
+    .pricing-hero { grid-template-columns: 1fr 200px; }
+    .pricing-card { max-width: 720px; margin: 0 auto; padding: 44px 36px 32px; }
+
+    .footer { padding: 56px 64px 32px; }
+    .footer-links { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  @media (max-width: 369px) {
+    section { padding: 56px 18px; }
+    .header { padding: 0 18px; }
+    .feature-pills, .solution-grid, .include-grid, .deliverables { grid-template-columns: 1fr; }
+    .problem-grid { grid-template-columns: 1fr; }
+    .service-card, .flow-card .card { grid-template-columns: 1fr; }
+    .wide-cta { grid-template-columns: 1fr; padding: 18px; text-align: center; }
+    .wide-cta .kv-thumb { margin: 0 auto; }
+    .circle-arrow { margin: 0 auto; }
+    .pricing-hero { grid-template-columns: 1fr; }
+    .pricing-hero .kv-thumb { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header">
+    <a class="brand" href="#top" aria-label="Miika トップへ">
+      <img src="../assets/miika_logo.svg" alt="Miika">
+    </a>
+    <nav class="nav-desk" aria-label="サイトナビゲーション">
+      <a href="#service">サービス</a>
+      <a href="#price">料金</a>
+      <a href="#flow">ご提案の流れ</a>
+      <a href="#sample">サンプル</a>
+      <a class="nav-cta" href="#contact">お問い合わせ</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-label="メニューを開く" onclick="document.getElementById('drawer').classList.add('open');document.getElementById('scrim').classList.add('open');">
+      <span class="menu-lines"></span>
+    </button>
+  </header>
+
+  <div class="scrim" id="scrim" onclick="document.getElementById('drawer').classList.remove('open');this.classList.remove('open');"></div>
+  <aside class="drawer" id="drawer" aria-label="モバイルメニュー">
+    <div class="drawer-head">
+      <span class="brand"><img src="../assets/miika_logo.svg" alt="Miika" style="height:36px"></span>
+      <button class="drawer-close" aria-label="閉じる" onclick="document.getElementById('drawer').classList.remove('open');document.getElementById('scrim').classList.remove('open');">×</button>
+    </div>
+    <nav>
+      <a href="#service" onclick="document.getElementById('drawer').classList.remove('open');document.getElementById('scrim').classList.remove('open');">サービス</a>
+      <a href="#problem" onclick="document.getElementById('drawer').classList.remove('open');document.getElementById('scrim').classList.remove('open');">こんなお悩み</a>
+      <a href="#price" onclick="document.getElementById('drawer').classList.remove('open');document.getElementById('scrim').classList.remove('open');">料金</a>
+      <a href="#fit" onclick="document.getElementById('drawer').classList.remove('open');document.getElementById('scrim').classList.remove('open');">向いているサロン</a>
+      <a href="#sample" onclick="document.getElementById('drawer').classList.remove('open');document.getElementById('scrim').classList.remove('open');">サンプル</a>
+      <a href="#flow" onclick="document.getElementById('drawer').classList.remove('open');document.getElementById('scrim').classList.remove('open');">ご提案の流れ</a>
+    </nav>
+    <a class="mm-cta" href="#contact" onclick="document.getElementById('drawer').classList.remove('open');document.getElementById('scrim').classList.remove('open');">お問い合わせ</a>
+    <p class="mm-foot">Miika ｜ NURTURE,GROW,TOGETHER</p>
+  </aside>
+
+  <!-- ===================== LP1 — HERO ===================== -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <span class="eyebrow">FOR SALON OWNERS</span>
+      <h1>すでに掲載されている<br>情報をもとに、<br>あなたのお店の<br>公式サイトを作ります。</h1>
+      <p class="lead">Miikaは、集客サイト・SNS・既存サイトなどに掲載されている情報をもとに、美容室の公式サイトを作成・管理するサービスです。新たなヒアリングを前提にせず、すでにある情報を整理し、お店の魅力が伝わる場所として整えます。</p>
+
+      <div class="price-row" aria-label="料金 月額七千七百円">
+        <span class="label">月額</span>
+        <span class="price">¥7,700</span>
+        <span class="tax">税込</span>
+      </div>
+
+      <div class="button-stack">
+        <a class="btn btn-primary" href="#sample">サンプルサイトを見る <span class="arr">→</span></a>
+        <a class="btn btn-secondary" href="#contact">お問い合わせ <span class="arr">→</span></a>
+      </div>
+    </div>
+
+    <div class="hero-figure">
+      <div class="kv">
+        <img src="../assets/kv.png" alt="Miikaのキービジュアル：苗木を抱える二人の彫刻と、サロンの落ち着いた空間">
+      </div>
+    </div>
+
+    <div class="feature-pills" aria-label="特徴">
+      <div class="feature-pill">
+        <svg class="icon" viewBox="0 0 48 48"><path d="M15 38V20m18 18V20M12 38h24M10 20h28L24 8 10 20Z"/></svg>
+        美容室向け
+      </div>
+      <div class="feature-pill">
+        <svg class="icon" viewBox="0 0 48 48"><path d="M14 8h16l8 8v24H14z"/><path d="M30 8v10h8M20 25h12M20 32h9"/></svg>
+        公開情報を<br>もとに作成
+      </div>
+      <div class="feature-pill">
+        <svg class="icon" viewBox="0 0 48 48"><path d="M24 43a18 18 0 1 0 0-36 18 18 0 0 0 0 36Z"/><path d="m16 25 5 5 11-13"/></svg>
+        確認後に公開
+      </div>
+    </div>
+
+    <div class="scroll">SCROLL</div>
+  </section>
+
+  <!-- ===================== LP2 — SERVICE ===================== -->
+  <section class="service" id="service">
+    <div class="section-head">
+      <span class="eyebrow">SERVICE</span>
+      <h2 class="section-title">Miikaの3つの内容</h2>
+      <p class="section-lead">Miikaは、すでに掲載されている情報をもとに、公式サイトを作成・管理するシンプルなサービスです。</p>
+    </div>
+
+    <div class="service-list">
+      <article class="service-card">
+        <div class="icon-circle"><svg class="icon" viewBox="0 0 48 48"><path d="M8 12h32v24H8z"/><path d="M18 42h12M24 36v6"/><path d="M18 28c3-10 9-10 12 0M24 28v-8"/></svg></div>
+        <div>
+          <h3>公式サイト作成</h3>
+          <p>集客サイト・SNS・既存サイトなどにある公開情報をもとに、お店専用の公式サイトを作成します。</p>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="icon-circle"><svg class="icon" viewBox="0 0 48 48"><path d="M14 7h17l7 7v27H14z"/><path d="M31 7v9h7M20 24h12M20 31h8M33 35l7-7 3 3-7 7-5 2 2-5Z"/></svg></div>
+        <div>
+          <h3>掲載情報の整理・リライト</h3>
+          <p>紹介文・メニュー・こだわり文などを、公式サイトで読みやすい形に整えます。</p>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="icon-circle"><svg class="icon" viewBox="0 0 48 48"><path d="M37 16A16 16 0 0 0 10 27"/><path d="M37 16v-8h-8M11 32a16 16 0 0 0 27-11"/><path d="M11 32v8h8"/></svg></div>
+        <div>
+          <h3>定期的な情報反映</h3>
+          <p>外部掲載情報の変化を見ながら、必要な範囲でサイト内容を更新します。</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="chips">
+      <span class="chip">美容室向け</span>
+      <span class="chip">公開情報から作成</span>
+      <span class="chip">確認後に公開</span>
+    </div>
+
+    <p class="center-copy">育てて、咲かせる。<br>Miikaは、作って終わりではありません。</p>
+    <div class="divider-sprout" aria-hidden="true">
+      <svg class="icon gold" viewBox="0 0 24 24" width="14" height="14"><path d="M12 22V10M12 10c0-4 4-7 8-7-1 5-4 8-8 7zm0 0c0-4-4-7-8-7 1 5 4 8 8 7z"/></svg>
+    </div>
+  </section>
+
+  <!-- ===================== LP3 — PROBLEM + SOLUTION ===================== -->
+  <section class="problem" id="problem">
+    <div class="section-head center-wrap">
+      <span class="eyebrow center">PROBLEM</span>
+      <h2 class="section-title">こんなお悩み、<br>ありませんか。</h2>
+      <p class="section-lead">公式サイトは気になる。でも、制作や更新に時間をかけるのは難しい。そんな美容室のために、Miikaがあります。</p>
+    </div>
+
+    <div class="problem-grid">
+      <article class="problem-card">
+        <div class="icon-circle"><svg class="icon" viewBox="0 0 48 48"><circle cx="22" cy="22" r="11"/><path d="m31 31 9 9"/></svg></div>
+        <h4>掲載情報が<br>埋もれやすい</h4>
+        <p>集客サイトの中では、サロンの雰囲気やこだわりが伝わりにくい。</p>
+      </article>
+      <article class="problem-card">
+        <div class="icon-circle"><svg class="icon" viewBox="0 0 48 48"><path d="M14 8v7M34 8v7M10 16h28v23H10z"/><path d="M10 23h28"/><circle cx="32" cy="32" r="8"/><path d="M32 29v5l4 2"/></svg></div>
+        <h4>公式サイトを<br>作る余裕がない</h4>
+        <p>制作会社に頼むほどではない。でも、公式サイトは持っておきたい。</p>
+      </article>
+      <article class="problem-card">
+        <div class="icon-circle"><svg class="icon" viewBox="0 0 48 48"><path d="M14 35c8-3 16-3 24 0M12 30l20-20 6 6-20 20-8 2 2-8Z"/></svg></div>
+        <h4>文章や更新まで<br>手が回らない</h4>
+        <p>日々の営業の中で、言葉を整えたり更新を続けたりするのは大変。</p>
+      </article>
+      <article class="problem-card">
+        <div class="icon-circle"><svg class="icon" viewBox="0 0 48 48"><path d="M11 39h26M15 39V20h18v19"/><path d="M9 22h30l-4-10H13l-4 10ZM19 39V29h10v10"/></svg></div>
+        <h4>予約以外の<br>置き場所がほしい</h4>
+        <p>メニューや価格だけでなく、お店の空気感や考え方も残しておきたい。</p>
+      </article>
+    </div>
+
+    <div class="solution">
+      <span class="eyebrow center">SOLUTION</span>
+      <h2 class="section-title">Miikaができること</h2>
+      <div class="solution-grid">
+        <div class="mini-card">
+          <svg class="icon gold" viewBox="0 0 48 48"><path d="M12 8h18l6 6v26H12z"/><path d="M30 8v8h6M19 25h10M19 31h10"/></svg>
+          公開情報を<br>もとにサイト化
+        </div>
+        <div class="mini-card">
+          <svg class="icon gold" viewBox="0 0 48 48"><path d="M12 15h24M12 24h18M12 33h13"/><path d="m32 33 4 4 8-10"/></svg>
+          掲載文を<br>読みやすく整理
+        </div>
+        <div class="mini-card">
+          <svg class="icon gold" viewBox="0 0 48 48"><path d="M37 16A16 16 0 0 0 10 27"/><path d="M37 16v-8h-8M11 32a16 16 0 0 0 27-11"/><path d="M11 32v8h8"/></svg>
+          定期的に<br>情報を反映
+        </div>
+      </div>
+    </div>
+
+    <a class="wide-cta" href="#contact" aria-label="お問い合わせへ">
+      <div class="kv-thumb">
+        <img src="../assets/kv.png" alt="">
+      </div>
+      <p>すでにある情報を、<br>公式サイトとして整える。</p>
+      <span class="circle-arrow">→</span>
+    </a>
+  </section>
+
+  <!-- ===================== LP4 — PRICING + FAQ ===================== -->
+  <section class="pricing" id="price">
+    <div class="pricing-hero">
+      <div>
+        <span class="eyebrow">PRICING</span>
+        <h2 class="section-title">料金は、<br>ひとつだけ。</h2>
+        <p class="section-lead">必要なものを絞った、シンプルな月額プランです。</p>
+      </div>
+      <div class="kv-thumb kv-thumb--lg" style="margin-left:auto">
+        <img src="../assets/kv.png" alt="">
+      </div>
+    </div>
+
+    <div class="pricing-card">
+      <div class="badge">シンプルな<br>単一プラン</div>
+      <div class="plan-name">Miika プラン</div>
+      <div class="plan-price">
+        <span class="yen">月額</span>
+        <span class="number">¥7,700</span>
+        <span class="tax">税込</span>
+      </div>
+      <p>公式サイト作成・掲載情報の整理・定期的な情報反映を含みます。</p>
+      <div class="include-grid">
+        <div class="include-item">
+          <svg class="icon" viewBox="0 0 48 48"><path d="M8 12h32v24H8z"/><path d="M18 42h12M24 36v6"/><path d="M18 28c3-10 9-10 12 0M24 28v-8"/></svg>
+          公式サイト作成
+        </div>
+        <div class="include-item">
+          <svg class="icon" viewBox="0 0 48 48"><path d="M14 7h17l7 7v27H14z"/><path d="M31 7v9h7M20 25h12M20 32h7"/></svg>
+          掲載情報の整理
+        </div>
+        <div class="include-item">
+          <svg class="icon" viewBox="0 0 48 48"><path d="M37 16A16 16 0 0 0 10 27"/><path d="M37 16v-8h-8M11 32a16 16 0 0 0 27-11"/><path d="M11 32v8h8"/></svg>
+          定期的な情報反映
+        </div>
+      </div>
+    </div>
+
+    <div class="faq">
+      <h3>よくあるご質問</h3>
+      <details open>
+        <summary>初期費用はありますか？</summary>
+        <p>初期費用はありません。月額 ¥7,700（税込）のみでご利用いただけます。</p>
+      </details>
+      <details>
+        <summary>ヒアリングはありますか？</summary>
+        <p>原則として、新たなヒアリングを前提にしていません。公開されている情報をもとに作成し、必要な場合のみ確認を行います。</p>
+      </details>
+      <details>
+        <summary>更新はどのように行われますか？</summary>
+        <p>外部掲載情報の変化を確認し、必要な範囲でサイト内容を反映します。回数のお約束はせず、ご提案レベルで進めます。</p>
+      </details>
+      <details>
+        <summary>独自ドメインは使えますか？</summary>
+        <p>標準では `{salon}.miika.jp` のサブドメインをご用意します。独自ドメイン運用は個別にご相談ください。</p>
+      </details>
+      <details>
+        <summary>解約はいつでもできますか？</summary>
+        <p>はい。月単位でご解約いただけます。最低契約期間や違約金はありません。</p>
+      </details>
+    </div>
+
+    <p class="pricing-note">独自ドメイン取得は個別にご相談ください。</p>
+  </section>
+
+  <!-- ===================== LP5 — FIT ===================== -->
+  <section class="fit" id="fit">
+    <div class="section-head">
+      <span class="eyebrow">FOR WHOM</span>
+      <h2 class="section-title">こんなサロンに<br>向いています</h2>
+      <p class="section-lead">Miikaは、手間を増やさずに公式サイトを持ちたい美容室に向いています。</p>
+    </div>
+
+    <div class="fit-box">
+      <h3 class="fit-title"><span class="mark">✓</span>向いているサロン</h3>
+      <ul class="fit-list">
+        <li><span class="mark">✓</span><span>公式サイトはほしいが、制作に時間をかけたくない</span></li>
+        <li><span class="mark">✓</span><span>集客サイト以外に、お店の魅力を置く場所がほしい</span></li>
+        <li><span class="mark">✓</span><span>大きな制作会社に頼むほどではない</span></li>
+        <li><span class="mark">✓</span><span>まずは形になった提案を見て判断したい</span></li>
+      </ul>
+    </div>
+
+    <div class="fit-box unfit">
+      <h3 class="fit-title"><span class="mark">×</span>あまり向いていないケース</h3>
+      <ul class="fit-list">
+        <li><span class="mark">×</span><span>一から細かくヒアリングしてほしい</span></li>
+        <li><span class="mark">×</span><span>毎月しっかり打ち合わせをしたい</span></li>
+        <li><span class="mark">×</span><span>自分の言葉を細かく反映したい</span></li>
+        <li><span class="mark">×</span><span>大規模な制作や広告運用まで任せたい</span></li>
+      </ul>
+    </div>
+
+    <div class="note-box">
+      <span class="ic"><svg class="icon" viewBox="0 0 48 48"><path d="M24 4l5 13 13 1-10 9 3 13-11-7-11 7 3-13L6 18l13-1z"/></svg></span>
+      <span>必要な工程を絞ることで、<br>続けやすい形にしています。</span>
+    </div>
+  </section>
+
+  <!-- ===================== LP6 — SAMPLE / DELIVERABLES ===================== -->
+  <section class="sample" id="sample">
+    <div class="section-head center-wrap">
+      <span class="eyebrow center">SAMPLE</span>
+      <h2 class="section-title">公開情報から、<br>ここまで整える。</h2>
+      <p class="section-lead">Miikaは、公開されている情報をもとに、サロンの魅力が伝わる公式サイトへ再構成します。</p>
+    </div>
+
+    <figure class="preview-frame" aria-label="サンプルサイト">
+      <div class="preview-bar" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <span class="preview-bar-url">{salon}.miika.jp</span>
+      </div>
+      <img src="../assets/preview_site.png" alt="Miikaが整えるサンプル公式サイト：ヒーロー・メニュー・オーナー紹介・お知らせ">
+    </figure>
+
+    <div class="deliverables">
+      <article class="deliverable-card">
+        <svg class="icon" viewBox="0 0 48 48"><path d="M8 11h32v26H8z"/><path d="M13 17h13M13 23h8M13 29h13M30 20l4 4 5-8"/></svg>
+        <h5>LP／ブランドハブ</h5>
+        <p>お店の魅力を伝える公式サイト。予約導線もわかりやすく整えます。</p>
+      </article>
+      <article class="deliverable-card">
+        <svg class="icon" viewBox="0 0 48 48"><path d="M14 7h17l7 7v27H14z"/><path d="M31 7v9h7M20 25h12M20 32h7"/></svg>
+        <h5>整えた掲載文</h5>
+        <p>紹介文・メニュー文を、公式サイトで読みやすい形に再構成します。</p>
+      </article>
+      <article class="deliverable-card">
+        <svg class="icon" viewBox="0 0 48 48"><path d="M37 16A16 16 0 0 0 10 27"/><path d="M37 16v-8h-8M11 32a16 16 0 0 0 27-11"/><path d="M11 32v8h8"/></svg>
+        <h5>定期反映</h5>
+        <p>公開情報の変化に合わせて、必要な範囲で更新します。</p>
+      </article>
+    </div>
+
+    <div class="sample-cta">
+      <a class="btn btn-secondary" href="#service">サービス内容を見る <span class="arr">→</span></a>
+    </div>
+  </section>
+
+  <!-- ===================== LP7 — FLOW ===================== -->
+  <section class="flow" id="flow">
+    <div class="section-head">
+      <span class="eyebrow">FLOW</span>
+      <h2 class="section-title">ご提案の流れ</h2>
+      <p class="section-lead">Miikaは、新たなヒアリングを前提にせず、公開されている情報をもとにサイトをご提案します。</p>
+    </div>
+
+    <div class="timeline">
+      <article class="flow-card">
+        <span class="step-num">1</span>
+        <div class="card">
+          <svg class="icon" viewBox="0 0 48 48"><path d="M14 8h20v32H14z"/><path d="M19 18h10M19 25h10M19 32h6"/></svg>
+          <div>
+            <h4>公開情報を確認</h4>
+            <p>集客サイト・SNS・既存サイトなど、公開されている情報をもとに内容を整理します。</p>
+          </div>
+        </div>
+      </article>
+      <article class="flow-card">
+        <span class="step-num">2</span>
+        <div class="card">
+          <svg class="icon" viewBox="0 0 48 48"><path d="M8 12h32v24H8z"/><path d="M14 29 22 21l6 6 4-4 6 6"/><path d="M18 42h12M24 36v6"/></svg>
+          <div>
+            <h4>サンプルサイトを作成</h4>
+            <p>お店の情報を見やすく再構成し、公式サイトのたたき台を作成します。</p>
+          </div>
+        </div>
+      </article>
+      <article class="flow-card">
+        <span class="step-num">3</span>
+        <div class="card">
+          <svg class="icon" viewBox="0 0 48 48"><path d="M24 43a18 18 0 1 0 0-36 18 18 0 0 0 0 36Z"/><path d="m16 25 5 5 11-13"/></svg>
+          <div>
+            <h4>ご確認・ご契約</h4>
+            <p>内容をご確認いただき、必要だと感じていただけた場合のみご契約いただけます。</p>
+          </div>
+        </div>
+      </article>
+      <article class="flow-card">
+        <span class="step-num">4</span>
+        <div class="card">
+          <svg class="icon" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M7 24h34M24 7c5 5 7 11 7 17s-2 12-7 17c-5-5-7-11-7-17s2-12 7-17Z"/></svg>
+          <div>
+            <h4>公開・定期更新</h4>
+            <p>ご契約後に専用URLで公開し、必要な範囲で情報を反映します。</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="chips" style="margin-top:32px">
+      <span class="chip">文章づくりを任せたい</span>
+      <span class="chip">制作負担を増やしたくない</span>
+      <span class="chip">まずは形を見て判断したい</span>
+    </div>
+  </section>
+
+  <!-- ===================== LP8 — CONTACT ===================== -->
+  <section class="contact" id="contact">
+    <div class="section-head">
+      <span class="eyebrow">CONTACT</span>
+      <h2 class="section-title">すでにある情報から、<br>お店の公式サイトを。</h2>
+      <p class="section-lead">集客サイト・既存サイトなどに掲載されている情報をもとに、公式サイトとして整えます。Miikaが必要だと感じていただけたら、お気軽にご相談ください。</p>
+    </div>
+
+    <div class="contact-ctas">
+      <a class="btn btn-primary" href="#contact">お問い合わせ <span class="arr">→</span></a>
+      <a class="btn btn-secondary" href="#sample">サンプルサイトを見る <span class="arr">→</span></a>
+    </div>
+
+    <form class="form-card" onsubmit="event.preventDefault();alert('お問い合わせありがとうございます。送信機能はデモ表示です。');">
+      <h3>お問い合わせ</h3>
+      <p class="form-note">担当より2営業日以内にご返信いたします。</p>
+
+      <div class="field">
+        <label for="f-salon">サロン名 <span class="req">必須</span></label>
+        <input id="f-salon" type="text" placeholder="例：山田 ミーカ" required>
+      </div>
+      <div class="field">
+        <label for="f-name">お名前 <span class="req">必須</span></label>
+        <input id="f-name" type="text" placeholder="例：山田 山田" required>
+      </div>
+      <div class="field">
+        <label for="f-mail">メールアドレス <span class="req">必須</span></label>
+        <input id="f-mail" type="email" placeholder="example@miika.jp" required>
+      </div>
+      <div class="field">
+        <label for="f-msg">ご相談内容</label>
+        <textarea id="f-msg" placeholder="例：現在のホットペッパー掲載情報をもとに公式サイトを作りたい"></textarea>
+      </div>
+
+      <div class="privacy">
+        <input type="checkbox" id="f-priv" required style="margin-top:3px;width:16px;height:16px">
+        <label for="f-priv" style="font-size:11px;font-weight:400;color:var(--ink-muted);margin:0">
+          <a href="#">プライバシーポリシー</a>に同意のうえ送信します
+        </label>
+      </div>
+
+      <button class="btn btn-primary form-submit" type="submit">
+        送信する <span class="arr">→</span>
+      </button>
+    </form>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="brand-row">
+      <img src="../assets/miika_logo.svg" alt="Miika">
+      <div>
+        <div class="footer-tag">NURTURE — GROW — TOGETHER</div>
+      </div>
+    </div>
+    <p class="footer-copy">
+      Miikaは、サロンの想いを、<br>
+      公式サイトとして整えます。
+    </p>
+
+    <nav class="footer-links" aria-label="フッターナビ">
+      <a href="#service">サービス</a>
+      <a href="#price">料金プラン</a>
+      <a href="#price">よくあるご質問</a>
+      <a href="#contact">お問い合わせ</a>
+      <a href="../legal.html">特定商取引法に基づく表記</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../terms.html">利用規約</a>
+      <a href="mailto:info@miika.jp">info@miika.jp</a>
+    </nav>
+
+    <div class="domain">miika.jp</div>
+
+    <p class="copyright">© 2026 Miika. All Rights Reserved.</p>
+  </footer>
+
+</main>
+</body>
+</html>

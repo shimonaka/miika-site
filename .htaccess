@@ -1,0 +1,45 @@
+# ============================================
+# Miika — サイト全体の設定
+# ============================================
+
+# デフォルトで全HTMLにnoindex適用
+<FilesMatch "\.(html|htm)$">
+    Header set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet, noimageindex"
+    Header set Referrer-Policy "no-referrer"
+</FilesMatch>
+
+# /about/ 配下だけはnoindex解除（Stripe審査・公式説明ページ）
+<If "%{REQUEST_URI} =~ m#^/about/#">
+    Header unset X-Robots-Tag
+    Header set X-Robots-Tag "index, follow"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</If>
+
+# ディレクトリ一覧を禁止（ブラウズ防止）
+Options -Indexes
+
+# 共通セキュリティヘッダ
+<IfModule mod_headers.c>
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-Content-Type-Options "nosniff"
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+# 拡張子なしURL対応
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.+)/$ $1/index.html [L]
+</IfModule>
+
+# .htaccess自身へのアクセス禁止
+<Files ".htaccess">
+    Require all denied
+</Files>
+
+# 隠しファイル全体を保護
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

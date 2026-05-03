@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+    <meta name="googlebot" content="noindex, nofollow, noarchive">
+    <meta name="bingbot" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="no-referrer">
+    <title>Miika｜{{SALON_NAME}}様へ</title>
+    <meta name="description" content="ホットペッパーに載せられない、あなたのサロンの"想い"を置いておける場所を。月額7,700円で公式サイトをもつという選択。">
+    <meta property="og:title" content="Miika｜{{SALON_NAME}}様へ">
+    <meta property="og:description" content="ホットペッパーに載せられない、あなたのサロンの"想い"を置いておける場所を。">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ja_JP">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100;300;400;500;700&family=Cormorant+Garamond:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #1A1A1A;
+            --bg: #FAF8F4;
+            --bg-alt: #F4F0E8;
+            --white: #FFFFFF;
+            --text: #1A1A1A;
+            --text-light: #4A4A4A;
+            --text-muted: #9A9590;
+            --accent: #9A7D3F;
+            --accent-light: #BDA060;
+            --accent-deep: #7D6429;
+            --accent-soft: rgba(154, 125, 63, 0.08);
+            --border: #E8E2DA;
+            --border-strong: #C9C2B5;
+            --serif: 'Cormorant Garamond', serif;
+            --mincho: 'Shippori Mincho', serif;
+            --sans: 'Noto Sans JP', sans-serif;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { font-size: 16px; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+        body {
+            font-family: var(--sans);
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.9;
+            font-feature-settings: "palt";
+        }
+        a { color: inherit; text-decoration: none; }
+        img { display: block; max-width: 100%; height: auto; }
+
+        .container { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+        .container-narrow { max-width: 560px; margin: 0 auto; padding: 0 24px; }
+
+        /* =============================
+           HEADER
+        ============================= */
+        .header {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .header-inner {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header-logo img {
+            height: 32px;
+            width: auto;
+        }
+        .header-tag {
+            font-family: var(--serif);
+            font-size: 0.72rem;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        /* =============================
+           HERO
+        ============================= */
+        .hero {
+            padding: 88px 0 72px;
+            text-align: center;
+            position: relative;
+        }
+        .hero-logo {
+            margin: 0 auto 32px;
+            max-width: 220px;
+        }
+        .hero-eyebrow {
+            font-family: var(--serif);
+            font-size: 0.85rem;
+            font-weight: 300;
+            letter-spacing: 0.24em;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+        .hero h1 {
+            font-family: var(--mincho);
+            font-size: clamp(1.35rem, 4.5vw, 1.75rem);
+            font-weight: 500;
+            line-height: 2;
+            letter-spacing: 0.05em;
+            color: var(--ink);
+            margin-bottom: 28px;
+        }
+        .hero h1 em {
+            font-style: normal;
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .hero-sub {
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: var(--text-light);
+            line-height: 2;
+            letter-spacing: 0.04em;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        .hero-greeting {
+            margin-top: 48px;
+            padding: 20px 24px;
+            background: var(--accent-soft);
+            border-left: 2px solid var(--accent);
+            font-size: 0.84rem;
+            font-weight: 400;
+            color: var(--text-light);
+            line-height: 1.9;
+            text-align: left;
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-greeting strong {
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        /* =============================
+           SECTIONS
+        ============================= */
+        .sec {
+            padding: 72px 0;
+        }
+        .sec + .sec {
+            border-top: 1px solid var(--border);
+        }
+        .sec-eyebrow {
+            font-family: var(--serif);
+            font-size: 0.75rem;
+            font-weight: 300;
+            letter-spacing: 0.24em;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .sec-title {
+            font-family: var(--mincho);
+            font-size: clamp(1.15rem, 3.5vw, 1.4rem);
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            color: var(--ink);
+            text-align: center;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+        .sec-text {
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: var(--text-light);
+            line-height: 2.2;
+            letter-spacing: 0.03em;
+        }
+        .sec-text p { margin-bottom: 20px; }
+        .sec-text p:last-child { margin-bottom: 0; }
+        .sec-text strong {
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        /* =============================
+           WHY section
+        ============================= */
+        .why {
+            background: var(--bg-alt);
+            border-top: none;
+        }
+        .why + .sec {
+            border-top: none;
+        }
+
+        /* =============================
+           WHAT (3 cards)
+        ============================= */
+        .what-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 32px;
+        }
+        .what-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: 32px 28px;
+            position: relative;
+        }
+        .what-num {
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: var(--accent);
+            letter-spacing: 0.08em;
+            margin-bottom: 10px;
+        }
+        .what-card h3 {
+            font-family: var(--mincho);
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 14px;
+            letter-spacing: 0.04em;
+            line-height: 1.7;
+        }
+        .what-card p {
+            font-size: 0.85rem;
+            font-weight: 300;
+            color: var(--text-light);
+            line-height: 2;
+        }
+
+        /* =============================
+           HOW (4 steps)
+        ============================= */
+        .flow-list { list-style: none; }
+        .flow-item {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        .flow-item:first-child { border-top: 1px solid var(--border); }
+        .flow-num {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--accent);
+            flex-shrink: 0;
+            width: 36px;
+            padding-top: 4px;
+            letter-spacing: 0.05em;
+        }
+        .flow-content h3 {
+            font-family: var(--mincho);
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 6px;
+            letter-spacing: 0.03em;
+        }
+        .flow-content p {
+            font-size: 0.84rem;
+            font-weight: 300;
+            color: var(--text-light);
+            line-height: 1.9;
+        }
+
+        /* =============================
+           PRICE
+        ============================= */
+        .price {
+            background: var(--ink);
+            color: var(--white);
+            border-top: none;
+        }
+        .price + .sec {
+            border-top: none;
+        }
+        .price .sec-eyebrow {
+            color: var(--accent-light);
+        }
+        .price .sec-title {
+            color: var(--white);
+        }
+        .price-card {
+            background: transparent;
+            border: 1px solid rgba(189, 160, 96, 0.3);
+            padding: 48px 32px;
+            text-align: center;
+            max-width: 440px;
+            margin: 0 auto;
+        }
+        .price-amount {
+            font-family: var(--serif);
+            font-size: clamp(2.4rem, 8vw, 3rem);
+            font-weight: 400;
+            color: var(--white);
+            letter-spacing: 0.02em;
+            line-height: 1.2;
+        }
+        .price-amount span {
+            font-family: var(--sans);
+            font-size: 0.82rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 0.04em;
+        }
+        .price-unit {
+            font-family: var(--serif);
+            font-size: 1.1rem;
+            color: var(--accent-light);
+            margin-left: 6px;
+        }
+        .price-divider {
+            width: 40px;
+            height: 1px;
+            background: var(--accent);
+            margin: 24px auto;
+        }
+        .price-features {
+            list-style: none;
+            font-size: 0.82rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 2.2;
+            letter-spacing: 0.04em;
+        }
+        .price-features li::before {
+            content: '—';
+            color: var(--accent);
+            margin-right: 10px;
+        }
+
+        /* =============================
+           BRAND STORY
+        ============================= */
+        .story {
+            padding: 96px 0;
+            background: var(--bg);
+            text-align: center;
+        }
+        .story-eyebrow {
+            font-family: var(--serif);
+            font-size: 0.78rem;
+            font-weight: 300;
+            letter-spacing: 0.24em;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .story-title {
+            font-family: var(--mincho);
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 48px;
+            letter-spacing: 0.06em;
+        }
+        .story-body {
+            font-family: var(--mincho);
+            font-size: 0.92rem;
+            font-weight: 400;
+            color: var(--text-light);
+            line-height: 2.6;
+            letter-spacing: 0.06em;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+        .story-body p { margin-bottom: 28px; }
+        .story-body p:last-child { margin-bottom: 0; }
+        .story-body em {
+            font-style: normal;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* =============================
+           FAQ
+        ============================= */
+        .faq-item { border-bottom: 1px solid var(--border); }
+        .faq-item:first-child { border-top: 1px solid var(--border); }
+        .faq-q {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 22px 0;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            font-family: var(--sans);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--ink);
+            line-height: 1.7;
+        }
+        .faq-q::after {
+            content: '+';
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            font-weight: 300;
+            color: var(--accent);
+            flex-shrink: 0;
+            transition: transform 0.4s var(--ease);
+        }
+        .faq-item.open .faq-q::after { transform: rotate(45deg); }
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s var(--ease);
+        }
+        .faq-a-inner {
+            padding: 0 0 22px;
+            font-size: 0.86rem;
+            font-weight: 300;
+            color: var(--text-light);
+            line-height: 2.1;
+            letter-spacing: 0.02em;
+        }
+
+        /* =============================
+           CTA
+        ============================= */
+        .cta {
+            background: var(--ink);
+            color: var(--white);
+            padding: 88px 0;
+            text-align: center;
+            border-top: none;
+        }
+        .cta-eyebrow {
+            font-family: var(--serif);
+            font-size: 0.8rem;
+            font-weight: 300;
+            letter-spacing: 0.24em;
+            color: var(--accent-light);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .cta-title {
+            font-family: var(--mincho);
+            font-size: clamp(1.15rem, 4vw, 1.4rem);
+            font-weight: 500;
+            color: var(--white);
+            line-height: 2;
+            letter-spacing: 0.05em;
+            margin-bottom: 16px;
+        }
+        .cta-sub {
+            font-size: 0.85rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.55);
+            line-height: 2;
+            margin-bottom: 40px;
+            letter-spacing: 0.03em;
+        }
+        .cta-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--white);
+            padding: 18px 48px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            transition: all 0.4s var(--ease);
+            border: 1px solid var(--accent);
+        }
+        .cta-btn:hover {
+            background: var(--accent-light);
+            border-color: var(--accent-light);
+            transform: translateY(-2px);
+        }
+        .cta-micro {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.35);
+            margin-top: 18px;
+            letter-spacing: 0.05em;
+        }
+        .cta-or {
+            font-family: var(--serif);
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.25);
+            margin: 32px 0 20px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+        .cta-mail {
+            font-size: 0.84rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 300;
+        }
+        .cta-mail a {
+            color: var(--accent-light);
+            border-bottom: 1px solid rgba(189, 160, 96, 0.3);
+            padding-bottom: 2px;
+        }
+
+        /* =============================
+           FOOTER
+        ============================= */
+        .footer {
+            padding: 40px 0 32px;
+            text-align: center;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+            background: var(--bg);
+        }
+        .footer-links {
+            margin-top: 14px;
+            font-size: 0.7rem;
+        }
+        .footer-links a {
+            color: var(--text-muted);
+            margin: 0 10px;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s;
+        }
+        .footer-links a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .footer-brand {
+            font-family: var(--serif);
+            font-size: 0.95rem;
+            letter-spacing: 0.15em;
+            color: var(--ink);
+        }
+
+        /* =============================
+           FADE-IN animation
+        ============================= */
+        .fi {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+        }
+        .fi.v {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =============================
+           Mobile adjustments
+        ============================= */
+        @media (max-width: 600px) {
+            .sec { padding: 56px 0; }
+            .hero { padding: 64px 0 48px; }
+            .hero-logo { max-width: 180px; margin-bottom: 24px; }
+            .story { padding: 72px 0; }
+            .cta { padding: 64px 0; }
+            .price-card { padding: 36px 24px; }
+            .what-card { padding: 28px 22px; }
+            .flow-item { gap: 16px; }
+            .flow-num { width: 28px; font-size: 1.3rem; }
+            .hero-greeting { padding: 16px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- =============================
+     HEADER
+============================= -->
+<header class="header">
+    <div class="header-inner">
+        <div class="header-logo">
+            <img src="/assets/miika_logo.png" alt="Miika">
+        </div>
+        <div class="header-tag">for salon owners</div>
+    </div>
+</header>
+
+<!-- =============================
+     HERO
+============================= -->
+<section class="hero">
+    <div class="container">
+        <img src="/assets/miika_logo.png" alt="Miika" class="hero-logo fi">
+        <div class="hero-eyebrow fi">A place for your story</div>
+        <h1 class="fi">
+            ホットペッパーに<br>
+            載せられない<em>"想い"</em>を、<br>
+            置いておける場所を。
+        </h1>
+        <p class="hero-sub fi">
+            月額 7,700円ではじめる、<br>
+            あなたのサロン専用の公式サイト。
+        </p>
+
+        <div class="hero-greeting fi">
+            <strong>{{SALON_NAME}}様</strong>へ。<br>
+            このページは、あなたのサロンのためだけにご用意しました。
+            数分で読み終えていただける内容です。
+        </div>
+    </div>
+</section>
+
+<!-- =============================
+     WHY
+============================= -->
+<section class="sec why">
+    <div class="container-narrow">
+        <div class="sec-eyebrow fi">Why Miika</div>
+        <h2 class="sec-title fi">ホットペッパーだけじゃ、<br>伝わらないもの。</h2>
+        <div class="sec-text fi">
+            <p>
+                ホットペッパービューティーは、便利です。
+                予約の仕組みとしては、ほとんど完成されている。
+                これから先も、お客様の来店経路として欠かせない存在であり続けるでしょう。
+            </p>
+            <p>
+                けれど、あなたが本当に伝えたかったことは、
+                あの決まったフォーマットの中に、<strong>書ききれない</strong>のではないでしょうか。
+            </p>
+            <p>
+                なぜこのサロンを始めたのか。<br>
+                どんな想いで、お客様を迎えているのか。<br>
+                このハサミ一本に、何年の時間をかけてきたのか。
+            </p>
+            <p>
+                Miikaは、その<strong>"書ききれなかった想い"</strong>を置いておける場所を、
+                あなたのサロン専用に、つくります。
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- =============================
+     WHAT
+============================= -->
+<section class="sec">
+    <div class="container">
+        <div class="sec-eyebrow fi">What you get</div>
+        <h2 class="sec-title fi">お届けするもの</h2>
+
+        <div class="what-grid">
+            <div class="what-card fi">
+                <div class="what-num">01</div>
+                <h3>あなたのサロン専用の、公式サイト</h3>
+                <p>
+                    <strong>{{SALON_NAME}}.miika.jp</strong> という、あなただけのURLでお届けします。
+                    美容業界の空気を理解した設計で、"想い"が伝わる構成に。
+                    見た目の美しさだけでなく、お客様の心を動かす言葉を添えて。
+                </p>
+            </div>
+
+            <div class="what-card fi">
+                <div class="what-num">02</div>
+                <h3>ホットペッパーの情報を、自動で反映</h3>
+                <p>
+                    メニュー、料金、スタッフ、営業時間、アクセス。
+                    ホットペッパーを更新すれば、月に1度、自動で公式サイトに反映されます。
+                    <strong>あなたがやることは、何もありません。</strong>
+                </p>
+            </div>
+
+            <div class="what-card fi">
+                <div class="what-num">03</div>
+                <h3>ホットペッパーのリライトのご提案</h3>
+                <p>
+                    ご契約時に、ホットペッパー全項目のリライト提案書をお届けします。
+                    運用中も、必要に応じてリライトのご提案をいたします。
+                    サロンの言葉を、磨き続けるパートナーとして。
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =============================
+     HOW
+============================= -->
+<section class="sec">
+    <div class="container">
+        <div class="sec-eyebrow fi">How it starts</div>
+        <h2 class="sec-title fi">はじまりから、運用まで。</h2>
+
+        <ol class="flow-list fi">
+            <li class="flow-item">
+                <span class="flow-num">01</span>
+                <div class="flow-content">
+                    <h3>LINEで、まずお話しを</h3>
+                    <p>「興味があります」の一言で結構です。このページの下のLINEボタンから、お気軽にご連絡ください。</p>
+                </div>
+            </li>
+            <li class="flow-item">
+                <span class="flow-num">02</span>
+                <div class="flow-content">
+                    <h3>公式サイトをお届け</h3>
+                    <p>ホットペッパーの情報をもとに、数日で公式サイトをお届けします。「こういう感じです」と、実物を先にご覧いただけます。</p>
+                </div>
+            </li>
+            <li class="flow-item">
+                <span class="flow-num">03</span>
+                <div class="flow-content">
+                    <h3>気に入ったら、ご契約</h3>
+                    <p>月額7,700円でスタートです。初期費用はかかりません。決済はクレジットカードでワンクリック。</p>
+                </div>
+            </li>
+            <li class="flow-item">
+                <span class="flow-num">04</span>
+                <div class="flow-content">
+                    <h3>あとは、自動で</h3>
+                    <p>ホットペッパーを更新すれば、サイトも自動で最新に。リライトが必要になったときは、LINEでご相談ください。</p>
+                </div>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<!-- =============================
+     PRICE
+============================= -->
+<section class="sec price">
+    <div class="container">
+        <div class="sec-eyebrow fi">Price</div>
+        <h2 class="sec-title fi">料金</h2>
+
+        <div class="price-card fi">
+            <div class="price-amount">
+                ¥7,700<span class="price-unit">/月</span>
+            </div>
+            <div class="price-unit" style="font-size:0.72rem; color:rgba(255,255,255,0.4); margin-top:6px;">（税込）</div>
+
+            <div class="price-divider"></div>
+
+            <ul class="price-features">
+                <li>初期費用 なし</li>
+                <li>契約期間の縛り なし</li>
+                <li>解約はLINEで一言</li>
+                <li>プランの選択肢は ひとつだけ</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- =============================
+     BRAND STORY
+============================= -->
+<section class="story">
+    <div class="container-narrow">
+        <div class="story-eyebrow fi">About the name</div>
+        <div class="story-title fi">屋号について。</div>
+        <div class="story-body fi">
+            <p>
+                屋号の<em>「Miika」</em>には、<br>
+                "小さなものを育て、<br>
+                花開かせる"<br>
+                という想いを込めました。
+            </p>
+            <p>
+                あなたのサロンが、<br>
+                ゆっくりと育ち、<br>
+                花開く瞬間を、<br>
+                そばで支えたい。
+            </p>
+            <p>
+                そんな想いで、<br>
+                この屋号を選びました。
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- =============================
+     FAQ
+============================= -->
+<section class="sec">
+    <div class="container">
+        <div class="sec-eyebrow fi">Questions</div>
+        <h2 class="sec-title fi">よくあるご質問</h2>
+
+        <div class="fi">
+            <div class="faq-item">
+                <button class="faq-q">ホットペッパービューティーと共存できますか？</button>
+                <div class="faq-a"><div class="faq-a-inner">
+                    はい、そのまま共存できます。Miikaはホットペッパーを置き換えるものではありません。あくまで「ホットペッパーに書ききれない"想い"を置く場所」として機能します。ホットペッパーの集客はそのまま、Miikaは別の入口として活用いただけます。
+                </div></div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-q">サイトの情報更新は、自分でやる必要がありますか？</button>
+                <div class="faq-a"><div class="faq-a-inner">
+                    いいえ。ホットペッパービューティーを更新していただければ、月に一度、自動で公式サイトに反映されます。Miika側での作業は一切必要ありません。ホットペッパーさえ更新していれば、公式サイトは常に最新の状態を保ちます。
+                </div></div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-q">サロンボードのログイン情報を渡す必要はありますか？</button>
+                <div class="faq-a"><div class="faq-a-inner">
+                    いいえ、一切お預かりしません。リライト原稿はすべてドキュメント形式でお届けします。最終的にホットペッパーに反映するかどうか、どう反映するかは、必ずあなたご自身で決めていただきます。大切な情報をお預けいただく必要はありません。
+                </div></div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-q">契約期間の縛りはありますか？</button>
+                <div class="faq-a"><div class="faq-a-inner">
+                    ございません。月単位でのご契約で、解約はいつでも可能です。LINEで一言いただければ、次回の課金から停止されます。「合わないな」と感じたら、いつでも離れていただいて大丈夫です。
+                </div></div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-q">解約するとサイトはどうなりますか？</button>
+                <div class="faq-a"><div class="faq-a-inner">
+                    ご解約のお申し出をいただいた月の末日で、サイトは非公開となります。またいつでも再開可能ですので、必要になったときはいつでもお声がけください。
+                </div></div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-q">独自ドメインは使えますか？</button>
+                <div class="faq-a"><div class="faq-a-inner">
+                    現在のプランでは「{{SALON_NAME}}.miika.jp」のサブドメイン形式でのご提供となります。独自ドメインでの運用をご希望の場合は、LINEで一度ご相談ください。
+                </div></div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-q">他のサロンにも同じデザインで提供していますか？</button>
+                <div class="faq-a"><div class="faq-a-inner">
+                    デザインの骨格は美容業界向けに磨き込んだ共通の設計を使いますが、サロンごとの空気感、使う言葉、写真の配置、カラーは一軒一軒異なります。「{{SALON_NAME}}様のサイト」として仕立てた形でお届けします。
+                </div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =============================
+     CTA
+============================= -->
+<section class="cta">
+    <div class="container">
+        <div class="cta-eyebrow fi">Let's talk</div>
+        <h2 class="cta-title fi">
+            まずは、LINEで<br>お話ししましょう。
+        </h2>
+        <p class="cta-sub fi">
+            「興味があります」の一言だけで大丈夫です。<br>
+            売り込みはいたしません。
+        </p>
+
+        <div class="fi">
+            <a href="{{LINE_OFFICIAL_URL}}" class="cta-btn">LINEで相談する</a>
+            <span class="cta-micro">所要時間：30秒</span>
+        </div>
+
+        <p class="cta-or fi">— or —</p>
+        <p class="cta-mail fi">
+            メールでも承ります <a href="mailto:info@miika.jp">info@miika.jp</a>
+        </p>
+    </div>
+</section>
+
+<!-- =============================
+     FOOTER
+============================= -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-brand">Miika</div>
+        <div class="footer-links">
+            <a href="/legal.html">特定商取引法に基づく表記</a>
+        </div>
+        <div style="margin-top:20px; font-size:0.66rem;">© Miika</div>
+    </div>
+</footer>
+
+<script>
+// Fade-in on scroll
+document.querySelectorAll('.fi').forEach(function(el) {
+    new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+            if (e.isIntersecting) e.target.classList.add('v');
+        });
+    }, { threshold: 0.15 }).observe(el);
+});
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        var item = btn.parentElement;
+        var ans = item.querySelector('.faq-a');
+        var isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.faq-item').forEach(function(x) {
+            x.classList.remove('open');
+            x.querySelector('.faq-a').style.maxHeight = null;
+        });
+
+        if (!isOpen) {
+            item.classList.add('open');
+            ans.style.maxHeight = ans.scrollHeight + 'px';
+        }
+    });
+});
+</script>
+
+</body>
+</html>

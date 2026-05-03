@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="referrer" content="no-referrer">
+    <title>特定商取引法に基づく表記｜Miika</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1A1A1A;
+            --bg: #FAF8F4;
+            --text: #1A1A1A;
+            --text-light: #4A4A4A;
+            --text-muted: #9A9590;
+            --accent: #9A7D3F;
+            --accent-light: #BDA060;
+            --border: #E8E2DA;
+            --serif: 'Cormorant Garamond', serif;
+            --sans: 'Noto Sans JP', sans-serif;
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+        body { font-family: var(--sans); color: var(--text); background: var(--bg); line-height: 1.9; }
+        a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(154, 125, 63, 0.3); }
+        a:hover { color: var(--accent-light); }
+        .container { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+
+        .header {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .header-inner {
+            max-width: 680px; margin: 0 auto; padding: 0 24px;
+        }
+        .header-logo {
+            font-family: var(--serif);
+            font-size: 1.3rem;
+            font-weight: 400;
+            letter-spacing: 0.12em;
+            color: var(--ink);
+        }
+
+        .hero {
+            padding: 64px 0 40px;
+            text-align: center;
+        }
+        .hero-eyebrow {
+            font-family: var(--serif);
+            font-size: 0.85rem;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+            font-weight: 500;
+            line-height: 1.8;
+            letter-spacing: 0.04em;
+            color: var(--ink);
+        }
+
+        .legal-table {
+            margin: 40px 0 80px;
+            border-top: 1px solid var(--border);
+        }
+        .legal-row {
+            display: flex;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.88rem;
+        }
+        .legal-label {
+            flex: 0 0 180px;
+            font-weight: 500;
+            color: var(--ink);
+            padding-right: 16px;
+        }
+        .legal-value {
+            flex: 1;
+            font-weight: 300;
+            color: var(--text-light);
+            line-height: 2;
+        }
+        .legal-value small {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .back-link {
+            text-align: center;
+            padding: 40px 0 80px;
+            font-size: 0.85rem;
+        }
+        .back-link a {
+            color: var(--text-muted);
+            border-bottom: none;
+            letter-spacing: 0.06em;
+        }
+        .back-link a::before {
+            content: '← ';
+            color: var(--accent);
+        }
+
+        .footer {
+            padding: 32px 0;
+            text-align: center;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 600px) {
+            .legal-row {
+                flex-direction: column;
+                gap: 4px;
+            }
+            .legal-label {
+                flex: none;
+                font-size: 0.82rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <div class="header-logo">Miika</div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-eyebrow">Legal Notice</div>
+        <h1>特定商取引法に基づく表記</h1>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="legal-table">
+
+            <div class="legal-row">
+                <div class="legal-label">販売事業者</div>
+                <div class="legal-value">Miika</div>
+            </div>
+
+            <div class="legal-row">
+                <div class="legal-label">運営責任者</div>
+                <div class="legal-value">下仲 勝正</div>
+            </div>
+
+            <div class="legal-row">
+                <div class="legal-label">所在地</div>
+                <div class="legal-value">〒590-0504<br>大阪府泉南市信達牧野225-3</div>
+            </div>
+
+            <div class="legal-row">
+                <div class="legal-label">電話番号</div>
+                <div class="legal-value">
+                    080-5703-4263
+                    <small>お電話での対応は行っておりません。お問い合わせは <a href="mailto:info@miika.jp">info@miika.jp</a> までお願いいたします。</small>
+                </div>
+            </div>
+
+            <div class="legal-row">
+                <div class="legal-label">メールアドレス</div>
+                <div class="legal-value"><a href="mailto:info@miika.jp">info@miika.jp</a></div>
+            </div>
+
+            <div class="legal-row">
+                <div class="legal-label">販売価格</div>
+                <div class="legal-value">月額 7,700円（税込）</div>
+            </div>
+
+            <div class="legal-row">
+                <div class="legal-label">商品代金以外の必要料金</div>
+                <div class="legal-value">なし<small>銀行振込等、お客様都合で手数料が発生する場合はお客様負担となります。</small></div>
+            </div>
+
+            <div class="legal-row">
+                <div class="legal-label">支払方法</div>
+                <div class="legal-value">クレジットカード決済（Stripeによる決済代行）</div>
+            </div>
+
+            <div class="legal-row">
+                <div class="legal-label">支払時期</div>
+                <div class="legal-value">毎月の課金日に自動決済となります。</div>
+            </div>
+
+            <div class="legal-row">
+                <div class="legal-label">役務の提供時期</div>
+                <div class="legal-value">お申し込み・決済完了後、7営業日以内にサイト公開いたします。</div>
+            </div>
+
+            <div class="legal-row">
+                <div class="legal-label">返品・キャンセル</div>
+                <div class="legal-value">
+                    本サービスはデジタルサービスの性質上、決済完了後の返金はお受けできません。
+                    <small>ご解約はいつでも可能です。<a href="mailto:info@miika.jp">info@miika.jp</a> までお申し出いただければ、次回の課金から停止いたします。すでに課金済みの期間分については返金いたしませんので、あらかじめご了承ください。</small>
+                </div>
+            </div>
+
+            <div class="legal-row">
+                <div class="legal-label">動作環境</div>
+                <div class="legal-value">Chrome / Safari / Edge / Firefox の最新版</div>
+            </div>
+
+        </div>
+
+        <div class="back-link">
+            <a href="javascript:history.back()">前のページへもどる</a>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">Miika</div>
+</footer>
+
+</body>
+</html>
